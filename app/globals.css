@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-950 text-slate-200 antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 15% -10%, rgba(45, 212, 167, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(20, 184, 138, 0.06), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* thin premium scrollbar */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #252c35;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #33404c;
+  background-clip: content-box;
+}
+
+.card {
+  @apply rounded-2xl border border-ink-600/70 bg-ink-800/70 backdrop-blur;
+}
+
+.glow {
+  box-shadow: 0 0 0 1px rgba(45, 212, 167, 0.25), 0 8px 40px -12px rgba(45, 212, 167, 0.25);
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition;
+}
+.btn-primary {
+  @apply btn bg-accent text-ink-950 hover:bg-accent-soft;
+}
+.btn-ghost {
+  @apply btn border border-ink-600 text-slate-300 hover:bg-ink-700;
+}
+.btn-danger {
+  @apply btn bg-danger/90 text-white hover:bg-danger;
+}
+
+.prose-chat > :first-child {
+  margin-top: 0;
+}
+.prose-chat > :last-child {
+  margin-bottom: 0;
+}
+.prose-chat p {
+  @apply my-1.5;
+}
+.prose-chat strong {
+  @apply font-semibold text-slate-100;
+}
+.prose-chat a {
+  @apply text-accent underline underline-offset-2;
+}
+.prose-chat ul {
+  @apply my-1.5 list-disc space-y-0.5 pl-5;
+}
+.prose-chat ol {
+  @apply my-1.5 list-decimal space-y-0.5 pl-5;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3 {
+  @apply mb-1 mt-3 font-semibold text-slate-100;
+}
+.prose-chat code {
+  @apply rounded bg-ink-950/70 px-1.5 py-0.5 text-[0.85em] text-accent;
+}
+.prose-chat pre {
+  @apply my-2 overflow-x-auto rounded-xl bg-ink-950/70 p-3 text-xs;
+}
+.prose-chat pre code {
+  @apply bg-transparent p-0 text-slate-200;
+}
+.prose-chat table {
+  @apply my-2 w-full border-collapse overflow-hidden rounded-lg text-xs;
+}
+.prose-chat th {
+  @apply border border-ink-600/70 bg-ink-800/70 px-2.5 py-1.5 text-left font-semibold text-slate-200;
+}
+.prose-chat td {
+  @apply border border-ink-600/50 px-2.5 py-1.5 text-slate-300;
+}
+.prose-chat blockquote {
+  @apply my-2 border-l-2 border-accent/50 pl-3 text-slate-400;
+}
+
+/* --- marketing site --- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+.chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-ink-600/70 bg-ink-800/60 px-3 py-1 text-xs text-slate-300;
+}
+details.faq > summary {
+  @apply flex cursor-pointer list-none items-center justify-between py-4 text-slate-100;
+}
+details.faq > summary::-webkit-details-marker {
+  display: none;
+}
+details.faq[open] > summary .chev {
+  transform: rotate(180deg);
+}
